@@ -37,6 +37,7 @@
         # 1. Add foo to inputs
         # 2. Add foo as a parameter to the outputs function
         # 3. Add here: foo.flakeModule
+        ./hosts/apps.nix
         ./hosts/devshells.nix
         ./hosts/home-manager.nix
         ./hosts/nixos-configs.nix

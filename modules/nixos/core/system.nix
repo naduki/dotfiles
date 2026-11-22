@@ -11,13 +11,14 @@
       # Keep build dependencies of GC roots (e.g. nix-direnv shells)
       keep-outputs = true;
       keep-derivations = true;
-      # Cachix Settings
-      # substituters = [
-      #   "https://cache.nixos-cuda.org"
-      # ];
-      # trusted-public-keys = [
-      #   "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-      # ];
+      # CUDA Cache Settings -- Blender, ComfyUI, Ollama
+      substituters = [
+        "https://cache.nixos-cuda.org"
+      ];
+      trusted-public-keys = [
+        "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      ];
+      # trusted-users = [ "root" "@wheel" ];
     };
   };
   # following configuration is added only when building VM with build-vm
