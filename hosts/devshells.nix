@@ -10,7 +10,7 @@
       #   config = {
       #     allowUnfree = true;
       #     cudaSupport = true;
-      #     # CUDA キャッシュ利用時は設定しない
+      #     # Do not set this when using the CUDA cache
       #     cudaCapabilities = [ "8.9" ];  # for 4000
       #   };
       # };

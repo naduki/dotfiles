@@ -247,7 +247,7 @@ vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
 --       return require("codecompanion.adapters").extend("ollama", {
 --         schema = {
 --           model = {
---             default = "qwen2.5-coder:7b", -- Ollamaのモデル名
+--             default = "qwen2.5-coder:7b", -- Ollama model name
 --           },
 --         },
 --       })

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   dconf.settings = {
-    # Nemo用の設定
+    # Settings for Nemo
     "org/cinnamon/desktop/applications/terminal" = {
       exec = "wezterm -e --cwd .";
     };
