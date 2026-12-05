@@ -23,6 +23,7 @@
     ];
     # --- Cursor Theme Settings ---
     pointerCursor = {
+      enable = true;
       gtk.enable = true;
       name = "catppuccin-mocha-teal-cursors";
       package = pkgs.catppuccin-cursors.mochaTeal;
