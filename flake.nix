@@ -3,13 +3,13 @@
 
   inputs = {
     # nixpkgs
-    stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     package.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs.follows = "unstable";
     # home-manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # flake-parts
@@ -19,7 +19,7 @@
     };
     # Meltype
     meltype = {
-      url = "github:yksr-melt/Meltype";
+      url = "github:yksr-melt/Meltype/v1.7.1";
       flake = false;
     };
     # NixOS-WSL
