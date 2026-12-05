@@ -283,7 +283,7 @@ for_window [class="com3d2x64.exe"] floating enable
 ### Autostart
 # Core components
 exec dbus-update-activation-environment --systemd --all
-exec systemctl --user restart polkit-gnome autotiling cliphist cliphist-images
+exec systemctl --user reset-failed
 exec gnome-keyring-daemon --start --components=secrets
 
 # Input method

@@ -22,7 +22,7 @@
                 systemctl suspend
                 ;;
             ("󰍃  Logout")
-                swaymsg exit
+                systemctl --user stop graphical-session.target && swaymsg exit
                 ;;
             ("󰜉  Reboot")
                 systemctl reboot
