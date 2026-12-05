@@ -186,9 +186,13 @@ stdenv.mkDerivation {
     grep -RlI --null '/usr/bin/env' . \
       | xargs -0 --no-run-if-empty sed -i 's|/usr/bin/env|${coreutils}/bin/env|g'
 
+    # Bazel の更新で MODULE.bazel.lock の lockFileVersion が非互換になったときに
+    # ネットワークエラーではなく lockfile 不一致として即座に検出する
+    # (発生時は packages/meltype/update-mozc-pin.sh --force で vendorHash を更新する)
     bazel --batch build \
       --vendor_dir="$PWD/vendor_dir" \
       --repo_contents_cache= \
+      --lockfile_mode=error \
       ${lib.escapeShellArgs (bazelFlags ++ targets)}
 
     runHook postBuild
