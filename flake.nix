@@ -10,7 +10,7 @@
     # home-manager
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "stable";
     };
     # flake-parts
     flake-parts = {
@@ -19,7 +19,7 @@
     };
     # Meltype
     meltype = {
-      url = "github:yksr-melt/Meltype/v1.7.1";
+      url = "github:yksr-melt/Meltype";
       flake = false;
     };
     # NixOS-WSL
