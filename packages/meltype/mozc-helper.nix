@@ -75,6 +75,15 @@ let
     fi
   '';
 
+  # ヘルパーは品詞名の変換に //dictionary:user_dictionary_importer を使う。
+  # Mozc 本家では //gui:__subpackages__ のみに公開されているため、converter パッケージにも公開する
+  # (native/mozc/build-mozc-helper.sh と同じ)。
+  exposeUserDictionaryImporter = ''
+    substituteInPlace dictionary/BUILD.bazel \
+      --replace-fail $'    textual_hdrs = [":pos_map"],\n    visibility = [\n' \
+                     $'    textual_hdrs = [":pos_map"],\n    visibility = [\n        "//converter:__pkg__",\n'
+  '';
+
   # Stage 1: `bazel vendor` で外部依存を取る (ネットワークあり、出力のハッシュを固定)。
   vendorStage1 = stdenv.mkDerivation {
     name = "meltype-mozc-helper-vendor-stage1";
@@ -83,7 +92,7 @@ let
 
     nativeBuildInputs = [ bazel ];
 
-    postPatch = addFragment + ''
+    postPatch = addFragment + exposeUserDictionaryImporter + ''
       # vendor ではソースの中身は使わないので、空のファイルで足りる。
       touch converter/meltype_mozc_helper.cc
     '';
@@ -161,7 +170,8 @@ stdenv.mkDerivation {
   postPatch = ''
     cp ${src}/native/mozc/meltype_mozc_helper.cc converter/
   ''
-  + addFragment;
+  + addFragment
+  + exposeUserDictionaryImporter;
 
   dontConfigure = true;
 

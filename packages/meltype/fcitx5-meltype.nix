@@ -31,8 +31,8 @@
   meltype-zenzai ? if withZenzai then callPackage ./zenzai.nix { inherit src; } else null,
   # Zenzai (llama.cpp の llama-server と zenz のモデルによるかな漢字変換)。1.7.0 から。無ければ Mozc だけで変換する
   withZenzai ? false,
-  # 設定画面 (meltype-settings, Python・GTK 4)。1.5.0 から
-  withSettings ? true,
+  # 設定画面 (meltype-settings)。1.8.0 で Python・GTK 4 版が廃止され C# NativeAOT + Avalonia 版へ移行したため暫定無効化
+  withSettings ? false,
 }:
 assert withMozc -> meltype-mozc-helper != null;
 assert withZenzai -> meltype-zenzai != null;

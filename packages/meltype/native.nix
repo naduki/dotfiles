@@ -22,7 +22,7 @@ buildDotnetModule {
 
   # 1.7.0 で src/Meltype.Mac.Native から名前が変わった (AssemblyName は MeltypeNative のまま)
   projectFile = "src/Meltype.Core.CApi/Meltype.Core.CApi.csproj";
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
   dotnet-runtime = null;
 
   selfContainedBuild = true;
@@ -44,10 +44,11 @@ buildDotnetModule {
   ];
 
   # buildDotnetModule の既定の配置 ($out/lib/meltype-native/) から、必要な .so だけを残す。
+  # (.NET 11 から NativeAOT の共有ライブラリに lib プレフィックスが付くため libMeltypeNative.so になる)
   postInstall = ''
-    so="$out/lib/meltype-native/MeltypeNative.so"
+    so="$out/lib/meltype-native/libMeltypeNative.so"
     if [[ ! -f "$so" ]]; then
-      echo "MeltypeNative.so が見つかりません" >&2
+      echo "libMeltypeNative.so が見つかりません" >&2
       find "$out" >&2
       exit 1
     fi
