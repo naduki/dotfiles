@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ../../options/nixpkgs.nix
@@ -33,11 +33,15 @@
   news.display = "silent";
 
   programs = {
-    fish.enable = true;
-    floorp = {
+    chromium = {
       enable = true;
-      languagePacks = [ "ja" ];
+      package = pkgs.brave;
     };
+    fish.enable = true;
+    # floorp = {
+    #   enable = true;
+    #   languagePacks = [ "ja" ];
+    # };
     git = {
       settings = {
         init.defaultBranch = "main";
