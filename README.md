@@ -6,7 +6,7 @@ This document is translated into English using GitHub Copilot (Claude Sonnet 4),
 - Editor : Neovim
 - Shell : Bash + Fish
 - Terminal: Wezterm
-- Browser : Floorp
+- Browser : Brave
 - IME : Fcitx5 + Meltype
 
 # Desktop Environment
@@ -29,8 +29,6 @@ This document is translated into English using GitHub Copilot (Claude Sonnet 4),
 - [Nix Flakeで作る開発環境管理](https://zenn.dev/stmn_inc/articles/create-environment-to-nix-flake)
 - [vimjoyer/nvim-nix-video](https://github.com/vimjoyer/nvim-nix-video/tree/main)
 - [redyf/nixdots](https://github.com/redyf/nixdots)
-- [xBLACKICEx/end-4-dots-hyprland-nixos](https://github.com/xBLACKICEx/end-4-dots-hyprland-nixos)
 - [pabloagn/rhodium](https://github.com/pabloagn/rhodium)
 - [NixOS Manual (unstable)](https://nixos.org/manual/nixos/unstable/)
 - [NixOS Wiki](https://wiki.nixos.org/wiki/NixOS_Wiki)
-- [Appendix A. Home Manager Configuration Options](https://nix-community.github.io/home-manager/options.xhtml)
