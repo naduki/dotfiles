@@ -20,7 +20,10 @@
   hardware.bluetooth.enable = true;
 
   # Enable Polkit
-  security.polkit.enable = true;
+  security.polkit = {
+    enable = true;
+    enablePkexecWrapper = true;   # for admin:///
+  };
 
   # Enable gnome-keyring and GVFS
   services = {
