@@ -7,6 +7,20 @@
 
   unstableUnfreePackages = [ "poimandres.nvim" ];
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      # programs.neovim.package に unstable の neovim-unwrapped (0.13.0+) を渡しているため、
+      # stable 側の wrapNeovimUnstable だと desktop ファイル名 (nvim.desktop vs org.neovim.nvim.desktop) が不整合になる。
+      # unstable の neovim-unwrapped をラップする場合は unstable 側の wrapNeovimUnstable を使用する。
+      wrapNeovimUnstable =
+        neovim-unwrapped:
+        if neovim-unwrapped.outPath == final.unstable.neovim-unwrapped.outPath then
+          final.unstable.wrapNeovimUnstable neovim-unwrapped
+        else
+          prev.wrapNeovimUnstable neovim-unwrapped;
+    })
+  ];
+
   programs.neovim = {
     enable = true;
     package = pkgs.unstable.neovim-unwrapped;
