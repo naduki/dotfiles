@@ -18,7 +18,7 @@ set $term wezterm
 # Your preferred application launcher
 set $menu fuzzel
 # Browser
-set $browser floorp
+set $browser brave
 # Explorer
 set $filer nemo
 
